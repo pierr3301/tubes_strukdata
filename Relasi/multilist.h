@@ -33,7 +33,4 @@ struct Buku{
 // Penjimana buku (Parent -> Child, stok berkurang)
 void pinjamBuku(Peminjam* L1, Buku* L2, const string& idPeminjam, const string& idBuku);
 
-// Sebaliknya, yang memijam suatu buku
-void tampilPeminjamDariBuku(Peminjam* L1, Buku* L2, const string& idBuku);
-
 #endif // MULTILIST_H_INCLUDED
