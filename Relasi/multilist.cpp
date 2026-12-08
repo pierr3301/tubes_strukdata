@@ -48,21 +48,3 @@ void pinjamBuku(Peminjam* L1, Buku* L2, const string& idPeminjam, const string& 
     b->copy--;
     cout << "Peminjaman berhasil. Sisa copy: " << b->copy << endl;
 }
-
-// sebaliknya, menampilkan peminjam dari suatu buku
-void tampilPeminjamDariBuku(Peminjam* L1, Buku* L2, const string& idBuku) {
-    Buku* b = cariBuku(L2, idBuku);
-    if (b == NULL) {
-        cout << "Buku tidak ditemukan" << endl;
-        return;
-    }
-    cout << "Peminjam buku [" << b->idBuku << "] " << b->judul << ":" << endl;
-    bool ada = false;
-    for (Peminjam* p = L1; p != NULL; p = p->next) {
-        if (cariPinjam(p, idBuku) != NULL) {
-            cout << "    - [" << p->idPeminjam << "] " << p->nama << endl;
-            ada = true;
-        }
-    }
-    if (!ada) cout << "    (belum ada yang meminjam)" << endl;
-}
